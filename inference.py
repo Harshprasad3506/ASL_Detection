@@ -1,20 +1,11 @@
-import json
-import numpy as np
-from tensorflow.keras.models import load_model
-from preprocessing import preprocess_image
-import config
+"""Backward compatible inference module."""
 
-model = load_model(config.MODEL_PATH)
+from app.services.preprocessing_service import PreprocessingService
+from app.services.inference_service import InferenceService
 
-with open(config.CLASS_PATH, "r") as f:
-    class_dict = json.load(f)
 
-class_names = {v: k for k, v in class_dict.items()}
-
-def predict(image_path):
-    img = preprocess_image(image_path)
-
-    pred = model.predict(img)
-    class_id = np.argmax(pred)
-
-    return class_names[class_id]
+def predict(image_path: str) -> str:
+    """Predicts ASL class for an image path (backward compatible interface)."""
+    img_batch = PreprocessingService.preprocess_file_path(image_path)
+    res = InferenceService.predict_single(img_batch)
+    return res.predicted_label

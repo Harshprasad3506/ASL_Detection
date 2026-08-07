@@ -1,8 +1,3 @@
-from sklearn.metrics import classification_report
-import numpy as np
+"""Backward compatible evaluator module."""
 
-def evaluate(model, test_data):
-    preds = model.predict(test_data)
-    y_pred = np.argmax(preds, axis=1)
-
-    print(classification_report(test_data.classes, y_pred))
+from scripts.evaluate import evaluate_model as evaluate

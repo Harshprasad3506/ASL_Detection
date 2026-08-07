@@ -1,10 +1,9 @@
-import cv2
-import numpy as np
-import config
+"""Backward compatible preprocessing module."""
 
-def preprocess_image(image_path):
-    img = cv2.imread(image_path)
-    img = cv2.resize(img, config.IMG_SIZE)
-    img = img / 255.0
-    img = np.expand_dims(img, axis=0)
-    return img
+import numpy as np
+from app.services.preprocessing_service import PreprocessingService
+
+
+def preprocess_image(image_path: str) -> np.ndarray:
+    """Preprocesses image from path for model inference (RGB + normalized)."""
+    return PreprocessingService.preprocess_file_path(image_path)

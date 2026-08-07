@@ -1,5 +1,7 @@
-import logging
+"""Backward compatible logger module."""
+
+from app.core.logging import setup_logger
+
 
 def get_logger():
-    logging.basicConfig(level=logging.INFO)
-    return logging.getLogger(__name__)
+    return setup_logger(__name__)

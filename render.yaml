@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: asl-detection-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py --server
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: HOST
+        value: 0.0.0.0
+      - key: CORS_ORIGINS
+        value: "*"
+    healthCheckPath: /api/v1/health
